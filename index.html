@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Jaweria - Portforlio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="Logo.png">
+  <style>
+    :root{
+      --bg:#f7fafc;
+      --text:#0f172a;
+      --muted:#475569;
+      --accent:#06b6d4;
+      --header:#0f172a;
+      --card:#ffffff;
+      --glass: rgba(255,255,255,0.6);
+      --radius:12px;
+    }
+    *{box-sizing:border-box;}
+    html,body{height:100%;}
+    body{
+      margin:0;
+      background:var(--bg);
+      color:var(--text);
+      font-family:'Poppins',system-ui,Segoe UI,Roboto,Helvetica,Arial;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.5;
+      overflow-x:hidden;
+    }
+    header{
+      background:var(--header);
+      color:#fff;
+      position:sticky;top:0;z-index:1000;
+      box-shadow:0 4px 18px rgba(2,6,23,0.4);
+      backdrop-filter: blur(6px);
+    }
+    .container{max-width:1100px;margin:0 auto;padding:0 20px}
+    .nav-wrap{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
+    .brand{display:flex;align-items:center;gap:12px;font-weight:700;font-size:1.25rem;color:var(--accent)}
+    nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0}
+    nav a{color:#e6eef0;text-decoration:none;font-weight:500;transition:color .25s ease,transform .25s ease}
+    nav a:hover{color:var(--accent);transform:translateY(-2px)}
+
+    /* Hero / Slideshow */
+    .hero{position:relative;max-width:100%;overflow:hidden;height:600px;}
+    .mySlides {display: none;}
+    .fade {animation-name: fade;animation-duration:1.5s;}
+    @keyframes fade {from {opacity:.4} to {opacity:1}}
+    .hero img {width:100%; height:600px; object-fit:cover; display:block;}
+    .dot {height: 15px;width: 15px;margin: 0 2px;background-color: #bbb;border-radius: 50%;display: inline-block;transition: background-color 0.6s ease;}
+    .active {background-color: #717171;}
+
+    /* Sections */
+    section{padding:72px 0}
+    h2{font-size:1.9rem;margin:0 0 18px;text-align:center}
+    .lead{max-width:900px;margin:0 auto;color:var(--muted);text-align:center}
+
+    /* About */
+    .about-grid{display:flex;gap:30px;align-items:center;justify-content:center;flex-wrap:wrap;margin-top:26px}
+    .about-img{flex:0 0 320px;border-radius:16px;overflow:hidden;box-shadow:0 10px 30px rgba(2,6,23,0.12)}
+    .about-img img{width:100%;height:100%;object-fit:cover;display:block}
+    .about-body{flex:1;min-width:260px}
+
+    /* Skills */
+    .skills-grid{display:flex;flex-direction:column;gap:24px;max-width:600px;margin:30px auto;}
+    .skill-bar {background:#e6eef0;border-radius:10px;height:18px;overflow:hidden;}
+    .skill-fill {height:100%; border-radius:10px; background:var(--accent); width:0; transition:width 1.2s ease-in-out;}
+
+    /* Projects */
+    .projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px;margin-top:24px}
+    .card{background:var(--card);border-radius:12px;overflow:hidden;box-shadow:0 10px 30px rgba(2,6,23,0.06);transform:translateY(0);transition:transform .45s cubic-bezier(.2,.9,.2,1),box-shadow .3s ease,opacity .45s ease}
+    .card:hover{transform:translateY(-8px);box-shadow:0 20px 40px rgba(2,6,23,0.12)}
+    .card img{width:100%;height:160px;object-fit:cover;display:block}
+    .card-body{padding:16px}
+
+    /* Contact */
+    .contact-wrap{display:flex;justify-content:center}
+    form.contact-form{width:100%;max-width:680px;background:var(--card);padding:28px;border-radius:14px;box-shadow:0 18px 40px rgba(2,6,23,0.08);display:flex;flex-direction:column;gap:14px}
+    form input, form textarea{padding:12px;border-radius:10px;border:1px solid #e6eef0;font-size:1rem;color:var(--text);outline:none}
+    form input:focus, form textarea:focus{box-shadow:0 6px 18px rgba(6,182,212,0.12);border-color:var(--accent)}
+    .btn{display:inline-block;padding:12px 20px;background:var(--accent);color:#fff;border-radius:10px;border:none;font-weight:700;cursor:pointer;align-self:center;box-shadow:0 8px 24px rgba(6,182,212,0.18);transition:transform .18s ease,box-shadow .18s ease}
+    .btn:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(6,182,212,0.22)}
+
+    /* Footer */
+    footer{background:var(--header);color:#fff;padding:26px 0;margin-top:40px;text-align:center}
+
+    /* Back to top */
+    .to-top{position:fixed;right:18px;bottom:22px;background:var(--accent);color:white;border-radius:50%;width:52px;height:52px;display:flex;align-items:center;justify-content:center;box-shadow:0 12px 30px rgba(6,182,212,0.18);cursor:pointer;opacity:0;transform:translateY(8px);transition:opacity .35s ease,transform .35s ease}
+    .to-top.show{opacity:1;transform:translateY(0)}
+    .to-top:hover{box-shadow:0 22px 48px rgba(6,182,212,0.28);transform:translateY(-4px)}
+
+    /* Animations: fade-up */
+    .animate{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.9,.2,1)}
+    .animate.show{opacity:1;transform:translateY(0)}
+
+    /* responsive tweaks */
+    @media (max-width:880px){
+      .nav-wrap{padding:12px 0}
+      .container{padding:0 16px}
+      .hero{height:420px}
+      .hero img{height:420px}
+      .about-img{flex-basis:220px}
+      .about-grid{padding:0 6px}
+      .card img{height:140px}
+    }
+    @media (max-width:520px){
+      nav ul{gap:12px;font-size:.95rem}
+      .about-grid{flex-direction:column-reverse;align-items:center}
+      .about-body{text-align:center}
+      .form button{align-self:stretch}
+      .hero{height:320px}
+      .hero img{height:320px}
+    }
+    a:focus{outline:3px solid rgba(6,182,212,0.16);outline-offset:3px}
+    .logo-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: var(--accent);
+    font-weight: 700;
+    font-size: 1.25rem;
+  }
+
+  .logo-img {
+    height: 65px;
+    width: auto;
+    border-radius: 8px;
+    display: block;
+  }
+
+  .logo-text {
+    color: var(--accent);
+    letter-spacing: 0.5px;
+  }
+
+  .logo-link:hover .logo-text {
+    color: #0ef;
+  }
+  </style>
+</head>
+<body>
+  <header>
+  <div class="container nav-wrap">
+    <!-- Brand + Logo -->
+    <div class="brand">
+      <a href="#home" class="logo-link">
+        <img src="Logo.png" alt="Logo" class="logo-img">
+        <span class="logo-text">Jaweria</span>
+      </a>
+    </div>
+
+    <nav>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <!-- <li><a href="#skills">Skills</a></li> -->
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+  <!-- HERO / FADE SLIDESHOW -->
+  <section id="home" class="hero">
+    <div class="slideshow-container">
+      <div class="mySlides fade"><img src="Picture 1.png"></div>
+      <div class="mySlides fade"><img src="Picture 2.png"></div>
+      <div class="mySlides fade"><img src="Pic 3.png"></div>
+    </div>
+    <div style="text-align:center;margin-top:12px;">
+      <span class="dot"></span> 
+      <span class="dot"></span> 
+      <span class="dot"></span> 
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="animate">
+    <div class="container">
+      <h2>About Me</h2>
+      <p class="lead">Her main aspiration is to merge her two worlds together: blend academia with these diverse interests.
+</p>
+      <div class="about-grid">
+        <div class="about-img"><img src="About me.png" alt="Profile picture"></div>
+        <div class="about-body">
+          <p style="margin-top:6px;color:var(--muted)">This Computer Science obsessed applicant has a great love for a multitude of passions. Be it cooking, gardening, animating, reading, writing, photography, skating or even acting.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects" class="animate">
+    <div class="container">
+      <h2>Selected Courses</h2>
+      <p class="lead">A few courses that showcase my diverse interests</p>
+      <div class="projects-grid">
+        <article class="card animate" data-delay="0">
+          <img src="Prototyping and Fabrication .png" alt="project 1">
+          <div class="card-body">
+            <h3 style="margin:0 0 8px">Prototyping and Fabrication</h3>
+            <p style="margin:0;color:var(--muted)">Ever since my childhood, I’ve been captivated by the creative freedom of games like Minecraft, where I could spend hours building and experimenting with spaces. TI plan to take this course to further explore design principles and spatial reasoning — skills that are fundamental to my creative aspirations. </p>
+          </div>
+        </article>
+        <article class="card animate" data-delay="80">
+          <img src="Econ and psych  Large.png" alt="project 2">
+          <div class="card-body">
+            <h3 style="margin:0 0 8px">Psychology and Economics </h3>
+            <p style="margin:0;color:var(--muted)">Back in my A Levels, I delved into my diverse interests by taking commerce subjects to explore my affinity towards the field. The knowledge of behavioural economics will also expand my perspective on decision-making logic, which is crucial for building AI systems, or any efficient CS based product.</p>
+          </div>
+        </article>
+        <article class="card animate" data-delay="160">
+          <img src="Cognitive Mind Large.png" alt="project 3">
+          <div class="card-body">
+            <h3 style="margin:0 0 8px">Cognitive Science Behind The User Experience</h3>
+            <p style="margin:0;color:var(--muted)">⁠While my core curriculum at Habib teaches me how to build applications, this course will teach me why they should be built a certain way –catered to the user’s mind. Overall, helping develop market strategies, and making data-driven choices in my future ventures.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="animate">
+    <div class="container">
+      <h2>Contact Me</h2>
+      <p class="lead">Interested in working together? Send a message and I'll get back to you.</p><br>
+      <div class="contact-wrap">
+        <form class="contact-form" onsubmit="event.preventDefault();alert('Message sent (demo)')">
+          <input type="text" placeholder="Your name" required>
+          <input type="email" placeholder="Your email" required>
+          <textarea rows="5" placeholder="Your message" required></textarea>
+          <button class="btn" type="submit">Send Message</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <p>© 2025 Jaweria • All Rights Reserved</p>
+    </div>
+  </footer>
+
+  <button aria-label="Back to top" id="toTop" class="to-top" title="Back to top">▲</button>
+
+  <script>
+    // Smooth scroll for nav links
+    document.querySelectorAll('nav a').forEach(a=>{
+      a.addEventListener('click', e=>{
+        e.preventDefault();
+        const id = a.getAttribute('href').slice(1);
+        const el = document.getElementById(id);
+        if(!el) return;
+        window.scrollTo({top: el.getBoundingClientRect().top + window.scrollY - 18, behavior:'smooth'});
+      })
+    });
+
+    // Back to top
+    const topBtn = document.getElementById('toTop');
+    window.addEventListener('scroll', ()=>{
+      if(window.scrollY > 350) topBtn.classList.add('show'); else topBtn.classList.remove('show');
+    });
+    topBtn.addEventListener('click', ()=>window.scrollTo({top:0,behavior:'smooth'}));
+
+    // IntersectionObserver for fade-up animations & skill bar animation
+    const io = new IntersectionObserver((entries,obs)=>{
+      entries.forEach(ent=>{
+        if(ent.isIntersecting){
+          const el = ent.target;
+          const delay = el.dataset && el.dataset.delay ? parseInt(el.dataset.delay) : 0;
+          setTimeout(()=> {
+            el.classList.add('show');
+            if(el.id === 'skills'){
+              el.querySelectorAll('.skill-fill').forEach(bar=>{
+                bar.style.width = bar.style.width;
+              });
+            }
+          }, delay);
+          obs.unobserve(el);
+        }
+      })
+    },{threshold:0.12});
+    document.querySelectorAll('.animate').forEach(el=> io.observe(el));
+    document.querySelectorAll('.card.animate').forEach((el,i)=>{
+      el.dataset.delay = el.dataset.delay || i*80;
+      io.observe(el);
+    });
+
+    // Slideshow
+    let slideIndex = 0;
+    showSlides();
+    function showSlides() {
+      let i;
+      let slides = document.getElementsByClassName("mySlides");
+      let dots = document.getElementsByClassName("dot");
+      for (i = 0; i < slides.length; i++) { slides[i].style.display = "none"; }
+      slideIndex++;
+      if (slideIndex > slides.length) {slideIndex = 1}    
+      for (i = 0; i < dots.length; i++) { dots[i].className = dots[i].className.replace(" active", ""); }
+      slides[slideIndex-1].style.display = "block";  
+      dots[slideIndex-1].className += " active";
+      setTimeout(showSlides, 2000);
+    }
+  </script>
+</body>
+</html>
